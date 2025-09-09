@@ -1,45 +1,49 @@
 
-# ❄️ Crystal Growth Cluster Model (Rock Candy Model)
+# 🌌 Random Walk Diffusion and Entropy Evolution
 
-This project simulates **cluster growth and crystallization** using a diffusion-limited aggregation (DLA) approach, often referred to as the "Rock Candy Model."
+This project simulates diffusion of many particles on a 2D grid and computes **Shannon entropy** as the system evolves toward equilibrium.
 
 ---
 
 ## 📂 Code Structure
-- **main.py** → particle initialization, diffusion, sticking, and cluster growth visualization.
+- **main.py** → random walker simulator + entropy calculator.
 
 ---
 
 ## 🔑 Important Variables
-- `N` → total number of particles released  
-- `C` → container size (grid dimension)  
-- `Stick()` → defines sticking probability  
-- `Crystallize()` → function that handles aggregation into clusters  
+- `M` → number of particles  
+- `N` → number of steps per particle  
+- `I` → grid dimension (I × I cells)  
+- `Time_track` → time steps at which entropy is measured  
 
 ---
 
 ## ⚙️ How to Interact
 1. Open **main.py**  
-2. Adjust `N` to simulate larger or smaller clusters.  
-3. Modify parameters in `Stick()` to change aggregation dynamics.  
-4. Run:
+2. Change `M`, `N`, and `I` to explore different densities and resolutions.  
+3. Run:
    ```bash
    python main.py
-
 
 ---
 
 ## 🧠 Physical/Statistical Intuition
 
-* Particles diffuse randomly until they stick to the existing cluster.
-* Over time, large-scale structures resembling crystalline "rock candy" emerge.
-* Demonstrates the mechanism of **Diffusion-Limited Aggregation (DLA)** and stochastic crystal growth.
+* Particles diffuse randomly → distribution becomes uniform over time.
+* Shannon entropy is computed as:
+
+  $$
+  S = - \sum_i p_i \ln p_i
+  $$
+
+  where \$p\_i\$ is the probability of particles in cell *i*.
+* Entropy increases as the system approaches equilibrium → numerical illustration of the **Second Law of Thermodynamics**.
 
 ---
 
 ## 🧮 Numerical Models
 
-* **Stochastic particle diffusion**
-* **Diffusion-limited aggregation (DLA)**
-* **Monte Carlo cluster growth simulation**
+* **2D random walk**
+* **Histogram probability distribution**
+* **Shannon entropy calculation**
 
